@@ -14,6 +14,7 @@ purepy-spec	#364	NumPy support
 Repository	Issue	Title	Milestone
 purepy-spec	#343	Modules binding str	purepy-spec 1.1
 purepy-spec	#347	`@functools.cache`	purepy-spec 1.1
+purepy-spec	#372	Loops as folds	purepy-spec 1.1
 
 === Active issues without a milestone ===
 
@@ -25,4 +26,4 @@ purepy-org.github.io	#6	Integrate playground into website	#28
 purepy-spec	#92	`mypy`-compatible gradual type system	#188
 purepy-spec	#356	Submission	#292
 
-9 issue(s) found.
+10 issue(s) found.
