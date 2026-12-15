@@ -2,6 +2,7 @@ Checking project integrity for purepy-org (project 1)...
 
 === Open issues missing from the project board ===
 Repository	Issue	Title
+isabelle-purepy	#55	rocq-purepy?
 purepy-org.github.io	#35	Automate version bump and build time check/test it works
 purepy-org.github.io	#50	Evaluate running Pyodide in a worker thread
 purepy-spec	#371	Future for PurePy, with more 'mutation-like' behaviour
@@ -26,4 +27,4 @@ purepy-org.github.io	#6	Integrate playground into website	#28
 purepy-spec	#92	`mypy`-compatible gradual type system	#188
 purepy-spec	#356	Submission	#292
 
-10 issue(s) found.
+11 issue(s) found.
