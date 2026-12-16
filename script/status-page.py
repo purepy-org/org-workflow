@@ -150,7 +150,7 @@ def submission(org: str, repo: str) -> str:
     listing = subprocess.run(
         ["gh", "run", "list", "--repo", f"{org}/{repo}", "--workflow", SUBMISSION_WORKFLOW]
         + ["--branch", "main", "--status", "completed", "--limit", "1"]
-        + ["--json", "databaseId,conclusion,createdAt,url"],
+        + ["--json", "databaseId,conclusion"],
         capture_output=True,
         text=True,
         check=False,
@@ -172,12 +172,9 @@ def submission(org: str, repo: str) -> str:
             if report.exists()
             else []
         )
-    when = run["createdAt"][:16].replace("T", " ")
-    badge = f"https://github.com/{org}/{repo}/actions/workflows/{SUBMISSION_WORKFLOW}/badge.svg?branch=main"
-    heading = (
-        f'<p><a href="{run["url"]}"><img class="badge" src="{badge}" alt="{html.escape(run["conclusion"])}"></a>'
-        f" {when} UTC</p>"
-    )
+    workflow = f"https://github.com/{org}/{repo}/actions/workflows/{SUBMISSION_WORKFLOW}"
+    badge = f'<img class="badge" src="{workflow}/badge.svg?branch=main" alt="{html.escape(run["conclusion"])}">'
+    heading = f'<p><a href="{workflow}">{badge}</a></p>'
     body = "".join(
         (f'<tr class="{row[2]}">' if row[2] in ("passed", "warning", "failed") else "<tr>")
         + "".join(f"<td>{html.escape(c)}</td>" for c in row)
