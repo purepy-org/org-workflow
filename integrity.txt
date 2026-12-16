@@ -2,7 +2,6 @@ Checking project integrity for purepy-org (project 1)...
 
 === Open issues missing from the project board ===
 Repository	Issue	Title
-isabelle-purepy	#55	rocq-purepy?
 purepy-org.github.io	#35	Automate version bump and build time check/test it works
 purepy-org.github.io	#50	Evaluate running Pyodide in a worker thread
 purepy-spec	#371	Future for PurePy, with more 'mutation-like' behaviour
@@ -18,6 +17,8 @@ purepy-spec	#347	`@functools.cache`	purepy-spec 1.1
 purepy-spec	#372	Loops as folds	purepy-spec 1.1
 
 === Active issues without a milestone ===
+Repository	Issue	Title	Status
+isabelle-purepy	#55	rocq-purepy?	In progress
 
 === Issues in closed milestones that aren't Done or Rejected ===
 
