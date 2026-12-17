@@ -29,7 +29,6 @@ REVIEW = {
 STYLE = """
 body { font-family: system-ui, sans-serif; max-width: 70em; margin: 2em auto; padding: 0 1em; }
 img.diagram { width: 32em; max-width: 100%; }
-img.badge { vertical-align: middle; }
 tr.failed td { color: #e00000; }
 tr.passed td { color: #008000; }
 tr.warning td { color: #c07000; }
@@ -150,7 +149,7 @@ def submission(org: str, repo: str) -> str:
     listing = subprocess.run(
         ["gh", "run", "list", "--repo", f"{org}/{repo}", "--workflow", SUBMISSION_WORKFLOW]
         + ["--branch", "main", "--status", "completed", "--limit", "1"]
-        + ["--json", "databaseId,conclusion"],
+        + ["--json", "databaseId"],
         capture_output=True,
         text=True,
         check=False,
@@ -172,22 +171,20 @@ def submission(org: str, repo: str) -> str:
             if report.exists()
             else []
         )
-    workflow = f"https://github.com/{org}/{repo}/actions/workflows/{SUBMISSION_WORKFLOW}"
-    badge = f'<img class="badge" src="{workflow}/badge.svg?branch=main" alt="{html.escape(run["conclusion"])}">'
-    heading = f'<p><a href="{workflow}">{badge}</a></p>'
     body = "".join(
         (f'<tr class="{row[2]}">' if row[2] in ("passed", "warning", "failed") else "<tr>")
         + "".join(f"<td>{html.escape(c)}</td>" for c in row)
         + "</tr>\n"
         for row in rows
     )
-    return f'{heading}\n<table class="submission">\n<tr><th>Target</th><th>Check</th><th>Result</th><th>Detail</th></tr>\n{body}</table>'
+    return f'<table class="submission">\n<tr><th>Target</th><th>Check</th><th>Result</th><th>Detail</th></tr>\n{body}</table>'
 
 
 def submissions(org: str, root: pathlib.Path, repos: list[str]) -> str:
     """Submission section for each repository with a submission workflow"""
     return "".join(
-        f"<h2>{html.escape(description(root / repo / 'Makefile', SUBMISSION_TARGET))} status</h2>\n"
+        f'<h2><a href="https://github.com/{org}/{repo}/actions/workflows/{SUBMISSION_WORKFLOW}">'
+        f"{html.escape(description(root / repo / 'Makefile', SUBMISSION_TARGET))} status</a></h2>\n"
         f"{submission(org, repo)}\n"
         for repo in repos
         if (root / repo / ".github" / "workflows" / SUBMISSION_WORKFLOW).exists()
